@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:my_first_app/utils/routs.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  String name = "";
+  bool changeButton = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,7 +25,7 @@ class LoginPage extends StatelessWidget {
             ),
 
             Text(
-              "Welcome",
+              "Welcome $name",
               style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
             ),
 
@@ -35,6 +43,10 @@ class LoginPage extends StatelessWidget {
                       hintText: "Enter userName",
                       labelText: "UserName",
                     ),
+                    onChanged: (value) {
+                      name = value;
+                      setState(() {});
+                    },
                   ),
                   TextFormField(
                     obscureText: true,
@@ -45,24 +57,59 @@ class LoginPage extends StatelessWidget {
                   ),
 
                   SizedBox(height: 20),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
-                      foregroundColor: Colors.white,
-                      minimumSize: Size(400, 40),
-                    ),
-                    onPressed: () {
-                      Navigator.pushNamed(context, MyRouts.homeRoute);
 
-                      // ScaffoldMessenger.of(context).showSnackBar(
-                      //   SnackBar(
-                      //     content: const Text("Flutter Developer"),
-                      //     duration: Duration(seconds: 2),
-                      //     ),
-                      // );
+                  InkWell(
+                    onTap: () async {
+                      setState(() {
+                        changeButton = true;
+                      });
+                      await Future.delayed(Duration(seconds: 2));
+                      Navigator.pushNamed(context, MyRouts.homeRoute);
                     },
-                    child: Text("Login"),
+                    child: AnimatedContainer(
+                      duration: Duration(seconds: 2),
+                      height: 50,
+                      width: changeButton ? 50 : 400,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.blue,
+                        shape: changeButton
+                            ? BoxShape.circle
+                            : BoxShape.rectangle,
+                        // borderRadius: BorderRadius.circular(10),
+                      ),
+
+                      child: changeButton
+                          ? Icon(Icons.done, color: Colors.white)
+                          : Text(
+                              "Login",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                              ),
+                            ),
+                    ),
                   ),
+
+                  // ElevatedButton(
+                  //   style: ElevatedButton.styleFrom(
+                  //     backgroundColor: Colors.blue,
+                  //     foregroundColor: Colors.white,
+                  //     minimumSize: Size(400, 40),
+                  //   ),
+                  //   onPressed: () {
+                  //     Navigator.pushNamed(context, MyRouts.homeRoute);
+
+                  //     // ScaffoldMessenger.of(context).showSnackBar(
+                  //     //   SnackBar(
+                  //     //     content: const Text("Flutter Developer"),
+                  //     //     duration: Duration(seconds: 2),
+                  //     //     ),
+                  //     // );
+                  //   },
+                  //   child: Text("Login"),
+                  // ),
                 ],
               ),
             ),
