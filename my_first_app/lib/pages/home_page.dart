@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_first_app/widgets/drawer.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -9,15 +10,9 @@ class HomePage extends StatelessWidget {
     final num num2 = 30;
 
     return Scaffold(
-        appBar: AppBar(
-        title: Text("My First App"),
-        ),
-        body: Center(
-          child: Text("Welcome to My First App at ${num1 + num2}!"),
-        ),
-        drawer: Drawer(
-
-        ),
-      );
+      appBar: AppBar(title: Text("Catalog App")),
+      body: Center(child: Text("Welcome to My First App")),
+      drawer: MyDrawer(),
+    );
   }
 }
